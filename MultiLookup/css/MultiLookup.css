@@ -1,0 +1,440 @@
+/* =============================================
+   jw9j MultiLookup PCF Control Styles
+   Designed for Dynamics 365 Model-Driven Apps
+   ============================================= */
+
+:root {
+  --ml-primary: #0078d4;
+  --ml-primary-hover: #106ebe;
+  --ml-primary-light: #deecf9;
+  --ml-border: #8a8886;
+  --ml-border-focus: #0078d4;
+  --ml-bg: #ffffff;
+  --ml-bg-hover: #f3f2f1;
+  --ml-tag-bg: #e1effa;
+  --ml-tag-color: #005a9e;
+  --ml-tag-border: #b0d0ed;
+  --ml-text: #323130;
+  --ml-text-subtle: #605e5c;
+  --ml-shadow: 0 4px 16px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.1);
+  --ml-radius: 2px;
+  --ml-radius-lg: 4px;
+  --ml-transition: 0.15s ease;
+  --ml-error: #a4262c;
+  --ml-warning: #d83b01;
+}
+
+/* ---- Container ---- */
+.jw9j-multilookup-container {
+  position: relative;
+  width: 100%;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  color: var(--ml-text);
+  box-sizing: border-box;
+  /* Ensure container doesn't clip the absolute dropdown */
+  overflow: visible !important;
+}
+
+.jw9j-multilookup-container * {
+  box-sizing: border-box;
+}
+
+/* ---- Input Box (with tags) ---- */
+.jw9j-multilookup-inputbox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--ml-border);
+  border-radius: var(--ml-radius);
+  background: var(--ml-bg);
+  cursor: text;
+  transition: border-color var(--ml-transition), box-shadow var(--ml-transition);
+  position: relative;
+}
+
+.jw9j-multilookup-inputbox:hover {
+  border-color: var(--ml-text);
+}
+
+.jw9j-multilookup-inputbox.focused {
+  border-color: var(--ml-border-focus);
+  box-shadow: 0 0 0 1px var(--ml-border-focus);
+  outline: none;
+}
+
+.jw9j-multilookup-inputbox.disabled {
+  background: #f3f2f1;
+  border-color: #c8c6c4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.jw9j-multilookup-inputbox.readonly {
+  background: #f3f2f1;
+  cursor: default;
+}
+
+/* ---- Tags (selected items) ---- */
+.jw9j-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  background: var(--ml-tag-bg);
+  color: var(--ml-tag-color);
+  border: 1px solid var(--ml-tag-border);
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: tagAppear 0.15s ease-out;
+}
+
+@keyframes tagAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.jw9j-tag-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--ml-transition);
+}
+
+.jw9j-tag-label:hover {
+  text-decoration: underline;
+  color: var(--ml-primary);
+}
+
+.jw9j-tag-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: none;
+  background: transparent;
+  color: var(--ml-tag-color);
+  cursor: pointer;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: background var(--ml-transition), color var(--ml-transition);
+}
+
+.jw9j-tag-remove:hover {
+  background: rgba(0, 90, 158, 0.15);
+  color: #004578;
+}
+
+/* ---- Search Input ---- */
+.jw9j-multilookup-search {
+  flex: 1;
+  min-width: 80px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--ml-text);
+  padding: 2px 0;
+  height: 24px;
+}
+
+.jw9j-multilookup-search::placeholder {
+  color: var(--ml-text-subtle);
+}
+
+/* ---- Clear All & Chevron Icons ---- */
+.jw9j-inputbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+
+.jw9j-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--ml-text-subtle);
+  border-radius: var(--ml-radius);
+  padding: 0;
+  transition: color var(--ml-transition), background var(--ml-transition);
+}
+
+.jw9j-icon-btn:hover {
+  color: var(--ml-text);
+  background: var(--ml-bg-hover);
+}
+
+.jw9j-icon-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---- Dropdown Panel ---- */
+.jw9j-dropdown {
+  display: none; /* Default hidden */
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--ml-bg);
+  border: 1px solid #c8c6c4;
+  border-radius: var(--ml-radius-lg);
+  box-shadow: var(--ml-shadow);
+  /* Use extremely high z-index to stay above other fields */
+  z-index: 999999 !important;
+  max-height: 300px;
+  overflow-y: auto;
+  margin-top: 2px;
+}
+
+.jw9j-dropdown.is-open {
+  display: contents !important;
+  animation: dropdownOpen 0.15s ease-out;
+}
+
+@keyframes dropdownOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.jw9j-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.jw9j-dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.jw9j-dropdown::-webkit-scrollbar-thumb {
+  background: #c8c6c4;
+  border-radius: 3px;
+}
+
+/* ---- Dropdown Items ---- */
+.jw9j-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: background var(--ml-transition), border-color var(--ml-transition);
+  user-select: none;
+}
+
+.jw9j-dropdown-item:hover {
+  background: var(--ml-primary-light);
+  border-left-color: var(--ml-primary);
+}
+
+.jw9j-dropdown-item.selected {
+  background: #e1effa;
+  border-left-color: var(--ml-primary);
+}
+
+.jw9j-dropdown-item.keyboard-focused {
+  background: var(--ml-bg-hover);
+  outline: 1px solid var(--ml-primary);
+  outline-offset: -1px;
+}
+
+/* ---- Checkbox ---- */
+.jw9j-checkbox {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--ml-border);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--ml-bg);
+  transition: background var(--ml-transition), border-color var(--ml-transition);
+}
+
+.jw9j-dropdown-item.selected .jw9j-checkbox,
+.jw9j-dropdown-item:hover .jw9j-checkbox {
+  border-color: var(--ml-primary);
+}
+
+.jw9j-dropdown-item.selected .jw9j-checkbox {
+  background: var(--ml-primary);
+}
+
+.jw9j-checkbox-check {
+  display: none;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.jw9j-dropdown-item.selected .jw9j-checkbox-check {
+  display: block;
+}
+
+/* ---- Item Text ---- */
+.jw9j-item-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.jw9j-item-primary {
+  font-size: 14px;
+  color: var(--ml-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jw9j-item-secondary {
+  font-size: 12px;
+  color: var(--ml-text-subtle);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 1px;
+}
+
+/* ---- Status Messages ---- */
+.jw9j-dropdown-status {
+  padding: 12px 16px;
+  text-align: center;
+  color: var(--ml-text-subtle);
+  font-size: 13px;
+}
+
+.jw9j-loading-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.jw9j-loading-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ml-primary);
+  animation: dotBounce 1.2s infinite;
+}
+
+.jw9j-loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.jw9j-loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotBounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* ---- Select All row ---- */
+.jw9j-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid #edebe9;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--ml-text-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--ml-transition);
+}
+
+.jw9j-dropdown-header:hover {
+  background: var(--ml-bg-hover);
+}
+
+/* ---- Count badge ---- */
+.jw9j-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  background: var(--ml-primary);
+  color: #fff;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 6px;
+}
+
+/* ---- Error state ---- */
+.jw9j-multilookup-container.has-error .jw9j-multilookup-inputbox {
+  border-color: var(--ml-error);
+}
+
+.jw9j-error-msg {
+  font-size: 12px;
+  color: var(--ml-error);
+  margin-top: 4px;
+  padding: 0 2px;
+}
+
+/* ---- Notification toast ---- */
+.jw9j-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 10px 16px;
+  background: #323130;
+  color: #fff;
+  border-radius: var(--ml-radius-lg);
+  font-size: 13px;
+  z-index: 99999;
+  box-shadow: var(--ml-shadow);
+  animation: toastIn 0.2s ease-out;
+  max-width: 320px;
+}
+
+.jw9j-toast.success { border-left: 3px solid #107c10; }
+.jw9j-toast.error { border-left: 3px solid var(--ml-error); }
+.jw9j-toast.warning { border-left: 3px solid var(--ml-warning); }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 480px) {
+  .jw9j-tag { max-width: 140px; }
+  .jw9j-dropdown { max-height: 220px; }
+}

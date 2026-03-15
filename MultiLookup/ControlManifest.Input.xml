@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest>
+  <control namespace="jw9j" constructor="MultiLookup" version="1.0.0" display-name-key="MultiLookup_Display_Key" description-key="MultiLookup_Desc_Key" control-type="standard">
+
+    <!-- Bound field: stores comma-separated IDs or JSON string -->
+    <property name="boundField" display-name-key="boundField_Display_Key" description-key="boundField_Desc_Key" of-type="SingleLine.Text" usage="bound" required="false" />
+
+    <!-- Configuration: Target entity logical name (e.g., "account") -->
+    <property name="targetEntity" display-name-key="targetEntity_Display_Key" description-key="targetEntity_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" />
+
+    <!-- Configuration: Display fields, comma-separated (e.g., "name,accountnumber") -->
+    <property name="displayFields" display-name-key="displayFields_Display_Key" description-key="displayFields_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" />
+
+    <!-- Configuration: Search field (e.g., "name") -->
+    <property name="searchField" display-name-key="searchField_Display_Key" description-key="searchField_Desc_Key" of-type="SingleLine.Text" usage="input" required="true" />
+
+    <!-- Configuration: Relationship name for N:N or 1:N (optional, used for direct relationship ops) -->
+    <property name="relationshipName" display-name-key="relationshipName_Display_Key" description-key="relationshipName_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+
+    <!-- Configuration: Relationship type: "nn" | "1n" | "field" -->
+    <property name="relationshipType" display-name-key="relationshipType_Display_Key" description-key="relationshipType_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+
+    <!-- Configuration: Max items to show in dropdown -->
+    <property name="maxItems" display-name-key="maxItems_Display_Key" description-key="maxItems_Desc_Key" of-type="Whole.None" usage="input" required="false" />
+
+    <!-- Configuration: Placeholder text -->
+    <property name="placeholderText" display-name-key="placeholderText_Display_Key" description-key="placeholderText_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+
+    <!-- Configuration: Filter query (OData filter) -->
+    <property name="filterQuery" display-name-key="filterQuery_Display_Key" description-key="filterQuery_Desc_Key" of-type="SingleLine.Text" usage="input" required="false" />
+
+    <resources>
+      <code path="index.ts" order="1" />
+      <css path="css/MultiLookup.css" order="1" />
+      <resx path="strings/MultiLookup.1033.resx" version="1.0.0" />
+      <resx path="strings/MultiLookup.2052.resx" version="1.0.0" />
+    </resources>
+
+    <feature-usage>
+      <uses-feature name="WebAPI" required="true" />
+    </feature-usage>
+  </control>
+</manifest>

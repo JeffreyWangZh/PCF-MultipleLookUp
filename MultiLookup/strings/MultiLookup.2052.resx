@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <data name="MultiLookup_Display_Key" xml:space="preserve">
+    <value>多选查找</value>
+  </data>
+  <data name="MultiLookup_Desc_Key" xml:space="preserve">
+    <value>支持在模型驱动应用中对多对多和一对多关系进行多选的PCF控件</value>
+  </data>
+  <data name="boundField_Display_Key" xml:space="preserve">
+    <value>绑定字段</value>
+  </data>
+  <data name="boundField_Desc_Key" xml:space="preserve">
+    <value>存储所选记录ID（逗号分隔）的字段</value>
+  </data>
+  <data name="targetEntity_Display_Key" xml:space="preserve">
+    <value>目标实体</value>
+  </data>
+  <data name="targetEntity_Desc_Key" xml:space="preserve">
+    <value>要查找的目标实体逻辑名称（如 account）</value>
+  </data>
+  <data name="displayFields_Display_Key" xml:space="preserve">
+    <value>显示字段</value>
+  </data>
+  <data name="displayFields_Desc_Key" xml:space="preserve">
+    <value>下拉框中显示的字段，逗号分隔（如 name,accountnumber）</value>
+  </data>
+  <data name="searchField_Display_Key" xml:space="preserve">
+    <value>搜索字段</value>
+  </data>
+  <data name="searchField_Desc_Key" xml:space="preserve">
+    <value>用于搜索的字段（如 name）</value>
+  </data>
+  <data name="relationshipName_Display_Key" xml:space="preserve">
+    <value>关系名称</value>
+  </data>
+  <data name="relationshipName_Desc_Key" xml:space="preserve">
+    <value>多对多或一对多关系的逻辑名称</value>
+  </data>
+  <data name="relationshipType_Display_Key" xml:space="preserve">
+    <value>关系类型</value>
+  </data>
+  <data name="relationshipType_Desc_Key" xml:space="preserve">
+    <value>关系类型：nn（多对多）、1n（一对多）或 field（将ID存入字段）</value>
+  </data>
+  <data name="maxItems_Display_Key" xml:space="preserve">
+    <value>最大条目数</value>
+  </data>
+  <data name="maxItems_Desc_Key" xml:space="preserve">
+    <value>下拉框中显示的最大条目数（默认：50）</value>
+  </data>
+  <data name="placeholderText_Display_Key" xml:space="preserve">
+    <value>占位符文本</value>
+  </data>
+  <data name="placeholderText_Desc_Key" xml:space="preserve">
+    <value>未选择任何项时显示的占位符文本</value>
+  </data>
+  <data name="filterQuery_Display_Key" xml:space="preserve">
+    <value>过滤条件</value>
+  </data>
+  <data name="filterQuery_Desc_Key" xml:space="preserve">
+    <value>OData过滤表达式，用于筛选查找结果</value>
+  </data>
+</root>

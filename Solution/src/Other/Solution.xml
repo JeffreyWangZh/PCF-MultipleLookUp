@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ImportExportXml version="9.1.0.2517" SolutionPackageVersion="9.1" languagecode="2052" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <SolutionManifest>
+    <UniqueName>jw9jMultiLookupSolution</UniqueName>
+    <LocalizedNames>
+      <LocalizedName description="jw9j Multi Lookup Solution" languagecode="1033" />
+      <LocalizedName description="jw9j 多选查找解决方案" languagecode="2052" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="Multi-select lookup PCF control for Model-Driven Apps. Supports N:N and 1:N relationships. Compatible with 21Vianet China environment." languagecode="1033" />
+      <Description description="适用于模型驱动应用的多选查找PCF控件，支持多对多和一对多关系，兼容中国世纪互联（21V）环境。" languagecode="2052" />
+    </Descriptions>
+    <Version>1.0.0.0</Version>
+    <Managed>0</Managed>
+    <Publisher>
+      <UniqueName>jw9j</UniqueName>
+      <LocalizedNames>
+        <LocalizedName description="jw9j Publisher" languagecode="1033" />
+      </LocalizedNames>
+      <Descriptions />
+      <EMailAddress />
+      <SupportingWebsiteUrl />
+      <CustomizationPrefix>jw9j</CustomizationPrefix>
+      <CustomizationOptionValuePrefix>10000</CustomizationOptionValuePrefix>
+      <Addresses>
+        <Address>
+          <AddressNumber>1</AddressNumber>
+          <AddressTypeCode>1</AddressTypeCode>
+          <City />
+          <County />
+          <Country />
+          <Fax />
+          <FreightTermsCode xsi:nil="true" />
+          <ImportSequenceNumber xsi:nil="true" />
+          <Latitude xsi:nil="true" />
+          <Line1 />
+          <Line2 />
+          <Line3 />
+          <Longitude xsi:nil="true" />
+          <Name />
+          <PostalCode />
+          <PostOfficeBox />
+          <PrimaryContactName />
+          <ShippingMethodCode>1</ShippingMethodCode>
+          <StateOrProvince />
+          <Telephone1 />
+          <Telephone2 />
+          <Telephone3 />
+          <TimeZoneCode xsi:nil="true" />
+          <UPSZone />
+          <UTCOffset xsi:nil="true" />
+          <WebSiteURL />
+        </Address>
+      </Addresses>
+    </Publisher>
+    <RootComponents>
+      <RootComponent type="66" schemaName="jw9j.MultiLookup" behavior="0" />
+    </RootComponents>
+    <MissingDependencies />
+  </SolutionManifest>
+</ImportExportXml>

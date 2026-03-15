@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <data name="MultiLookup_Display_Key" xml:space="preserve">
+    <value>Multi-Select Lookup</value>
+  </data>
+  <data name="MultiLookup_Desc_Key" xml:space="preserve">
+    <value>A PCF control that enables multi-select lookup for N:N and 1:N relationships in Model-Driven Apps</value>
+  </data>
+  <data name="boundField_Display_Key" xml:space="preserve">
+    <value>Bound Field</value>
+  </data>
+  <data name="boundField_Desc_Key" xml:space="preserve">
+    <value>Field to store comma-separated IDs of selected records</value>
+  </data>
+  <data name="targetEntity_Display_Key" xml:space="preserve">
+    <value>Target Entity</value>
+  </data>
+  <data name="targetEntity_Desc_Key" xml:space="preserve">
+    <value>Logical name of the target entity to look up (e.g. account)</value>
+  </data>
+  <data name="displayFields_Display_Key" xml:space="preserve">
+    <value>Display Fields</value>
+  </data>
+  <data name="displayFields_Desc_Key" xml:space="preserve">
+    <value>Comma-separated fields to display in the dropdown (e.g. name,accountnumber)</value>
+  </data>
+  <data name="searchField_Display_Key" xml:space="preserve">
+    <value>Search Field</value>
+  </data>
+  <data name="searchField_Desc_Key" xml:space="preserve">
+    <value>Field to search against (e.g. name)</value>
+  </data>
+  <data name="relationshipName_Display_Key" xml:space="preserve">
+    <value>Relationship Name</value>
+  </data>
+  <data name="relationshipName_Desc_Key" xml:space="preserve">
+    <value>Logical name of the N:N or 1:N relationship</value>
+  </data>
+  <data name="relationshipType_Display_Key" xml:space="preserve">
+    <value>Relationship Type</value>
+  </data>
+  <data name="relationshipType_Desc_Key" xml:space="preserve">
+    <value>Type of relationship: nn (many-to-many), 1n (one-to-many), or field (store IDs in field)</value>
+  </data>
+  <data name="maxItems_Display_Key" xml:space="preserve">
+    <value>Max Items</value>
+  </data>
+  <data name="maxItems_Desc_Key" xml:space="preserve">
+    <value>Maximum number of items to show in dropdown (default: 50)</value>
+  </data>
+  <data name="placeholderText_Display_Key" xml:space="preserve">
+    <value>Placeholder Text</value>
+  </data>
+  <data name="placeholderText_Desc_Key" xml:space="preserve">
+    <value>Placeholder text shown when no items selected</value>
+  </data>
+  <data name="filterQuery_Display_Key" xml:space="preserve">
+    <value>Filter Query</value>
+  </data>
+  <data name="filterQuery_Desc_Key" xml:space="preserve">
+    <value>OData filter expression to filter lookup results</value>
+  </data>
+</root>

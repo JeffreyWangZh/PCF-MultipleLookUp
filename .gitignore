@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# PCF Build Outputs
+out/
+generated/
+
+# MSBuild / .NET Outputs
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Misc
+.cache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache

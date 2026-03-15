@@ -1,0 +1,32 @@
+{
+  "name": "pcfmultilookup",
+  "version": "1.0.0",
+  "description": "jw9j MultiLookup PCF - Multi-select lookup for Dynamics 365 Model-Driven Apps (21V compatible)",
+  "main": "index.js",
+  "scripts": {
+    "build": "pcf-scripts build",
+    "clean": "pcf-scripts clean",
+    "rebuild": "pcf-scripts rebuild",
+    "start": "pcf-scripts start",
+    "start:watch": "pcf-scripts start watch",
+    "refreshTypes": "pcf-scripts refreshTypes"
+  },
+  "keywords": [
+    "pcf",
+    "powerapps",
+    "dynamics365",
+    "multilookup",
+    "21v"
+  ],
+  "author": "jw9j",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/powerapps-component-framework": "^1.3.4",
+    "@typescript-eslint/eslint-plugin": "^8.57.0",
+    "@typescript-eslint/parser": "^8.57.0",
+    "eslint": "^9.0.0",
+    "pcf-scripts": "^1",
+    "pcf-start": "^1",
+    "typescript": "~4"
+  }
+}
