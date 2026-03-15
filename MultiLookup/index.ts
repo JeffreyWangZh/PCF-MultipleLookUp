@@ -1,24 +1,7 @@
 /*
- * jw9j MultiLookup PCF Control
- * ===========================
- * Supports multi-select for N:N and 1:N relationships
- * Specifically designed for China 21Vianet (21V) Dynamics 365 environment
- *
- * Key 21V considerations:
- *  - API base URL: https://<org>.crm.dynamics.cn/api/data/v9.2/
- *  - The control auto-detects the environment URL from window.location.origin
- *  - associateRecord / disassociateRecord are implemented via raw fetch (OData $ref)
- *    because the PCF v1.3.4 WebApi type does not expose those methods.
- *  - contextInfo (entityId/entityType) is accessed via (context as any).mode.contextInfo
- *    which is available at runtime in Model-Driven Apps even if not typed in the SDK.
- *
- * Relationship type options:
- *  - "nn"    : Many-to-Many  → uses $ref OData endpoint to associate/disassociate
- *  - "1n"    : One-to-Many   → updates foreign key field on the child record
- *  - "field" : Stores comma-separated IDs into a bound text field (no direct relationship ops)
- *
- * Author: jw9j
- * Version: 1.0.0
+ * WZG MultiLookup PCF
+ * 用于 Dynamics 365 的多选下拉插件。
+ * 兼容 21V 世纪互联环境，支持 N:N 和 1:N 关系。
  */
 
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
@@ -174,18 +157,8 @@ export class MultiLookup
   // 21V API URL Detection
   // ========================
 
-  /**
-   * Detects the correct API base URL from the current page origin.
-   *
-   * 21Vianet China environments use:
-   *   https://<org>.crm.dynamics.cn
-   *
-   * Global environments use:
-   *   https://<org>.crm[N].dynamics.com
-   *
-   * The PCF control runs inside the Dataverse form, so window.location.origin
-   * IS the environment URL — no additional detection needed.
-   */
+  // 自动获取环境 URL。
+  // 在 21V 或全球环境里，window.location.origin 拿到的就是我们要的 API 根路径。
   private _detectApiBaseUrl(): void {
     try {
       const origin = window.location.origin;
@@ -229,12 +202,8 @@ export class MultiLookup
           .filter(Boolean)
       : [this._searchField];
 
-    // -------------------------------------------------------
-    // Get current record context (entityId & entityType)
-    // PCF SDK v1.3.4 does not expose mode.contextInfo in types,
-    // but it IS available at runtime in Model-Driven Apps.
-    // We use (context as any) to access it safely.
-    // -------------------------------------------------------
+    // 获取当前所在的记录 ID 和类型。
+    // 虽然 SDK 没写这个类型，但运行时肯定有。我们暴力拿一下。
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const modeAny = this._context.mode as any;
     if (modeAny.contextInfo) {
@@ -682,9 +651,7 @@ export class MultiLookup
   // Web API: Search / Fetch
   // ========================
 
-  /**
-   * Fetch lookup records using PCF WebApi (preferred — handles auth automatically for 21V)
-   */
+  // 查数据。直接用官方 webAPI，它会自动帮我们带上 21V 的认证信息。
   private async _fetchItems(searchText: string): Promise<void> {
     if (!this._targetEntity || !this._searchField) {
       console.warn("[jw9j MultiLookup] targetEntity or searchField not configured");
@@ -754,16 +721,8 @@ export class MultiLookup
   // Relationship Operations (OData $ref)
   // ========================
 
-  /**
-   * Associate a record via N:N or 1:N relationship.
-   *
-   * 21V OData endpoint for N:N association:
-   *   POST /api/data/v9.2/<currentEntitySet>(<id>)/<navProperty>/$ref
-   *   Body: { "@odata.id": "/api/data/v9.2/<targetEntitySet>(<targetId>)" }
-   *
-   * PCF SDK WebApi type does not include associateRecord(), so we use fetch.
-   * The same pattern works identically on 21V (.cn) and Global (.com).
-   */
+  // 把两条数据通过关系“黏”在一起（N:N 或 1:N）。
+  // 因为 SDK 里没给这个方法，所以直接用 fetch 调原生的 OData $ref 接口。
   private async _associateRecord(item: LookupItem, silent = false): Promise<void> {
     if (!this._relationshipName || !this._currentEntityId) return;
 
